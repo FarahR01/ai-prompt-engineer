@@ -1,0 +1,161 @@
+/*
+ * landing.css — styles for the AugePrompt marketing landing page.
+ *
+ * All rules are scoped to `.landing` so they never bleed into the
+ * chat app (which uses globals.css + Tailwind).
+ *
+ * Import location: app/landing.css
+ * Imported by:     app/page.tsx  (the root landing page)
+ */
+
+/* ── Fonts — resolved via next/font in layout.tsx ─────────────────
+   CSS variables injected by next/font:
+     --font-syne           → Syne (display headings)
+     --font-dm-sans        → DM Sans (body)
+     --font-jetbrains-mono → JetBrains Mono
+   Fallback values below keep things working if vars aren't ready yet.
+─────────────────────────────────────────────────────────────────── */
+
+/* ── Design tokens (landing-only) ─────────────────────────────── */
+.landing {
+  --dark:        #0E0F0D;
+  --dark-2:      #141512;
+  --dark-3:      #1A1B18;
+  --dark-4:      #222320;
+  --dark-border: rgba(255,255,255,0.08);
+  --light:       #F5F3EE;
+  --light-2:     #ECEAE4;
+  --light-3:     #E0DED8;
+  --light-text:  #1A1B18;
+  --light-muted: #6B6966;
+  --accent:      #34D399;
+  --accent-dim:  #2D5C4A;
+  --accent-glow: rgba(52,211,153,0.15);
+  --accent-soft: rgba(52,211,153,0.08);
+  --white:       #F9F7F3;
+  --serif:  var(--font-syne, 'Syne', sans-serif);
+  --sans:   var(--font-dm-sans, 'DM Sans', system-ui, sans-serif);
+  --mono:   var(--font-jetbrains-mono, 'JetBrains Mono', monospace);
+
+  /* Reset body-level properties for landing context */
+  background: var(--dark);
+  color: var(--white);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ── Noise overlay ──────────────────────────────────────────────── */
+.landing::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0; opacity: 0.4;
+}
+
+/* ── Scrollbar (landing only) ───────────────────────────────────── */
+.landing::-webkit-scrollbar { width: 4px; }
+.landing::-webkit-scrollbar-thumb { background: var(--dark-4); border-radius: 4px; }
+
+/* ── Layout ─────────────────────────────────────────────────────── */
+.lp-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────── */
+.landing .btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent); color: #0a2e1f;
+  font-family: var(--sans); font-size: 14px; font-weight: 600;
+  padding: 12px 24px; border-radius: 10px; border: none;
+  cursor: pointer; text-decoration: none; transition: all 0.18s ease;
+}
+.landing .btn-primary:hover { background: #5DDFAD; transform: translateY(-1px); }
+.landing .btn-primary:active { transform: scale(0.98); }
+
+.landing .btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--white);
+  font-family: var(--sans); font-size: 14px; font-weight: 500;
+  padding: 11px 22px; border-radius: 10px;
+  border: 1px solid var(--dark-border);
+  cursor: pointer; text-decoration: none; transition: all 0.18s ease;
+}
+.landing .btn-ghost:hover { background: var(--dark-3); border-color: rgba(255,255,255,0.15); }
+
+/* ── Section tag pill ────────────────────────────────────────────── */
+.landing .section-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--accent);
+  background: var(--accent-soft); border: 1px solid rgba(52,211,153,0.2);
+  padding: 4px 12px; border-radius: 20px; margin-bottom: 16px;
+}
+.landing .section-tag.light {
+  color: #0a5c38;
+  background: rgba(52,211,153,0.12);
+  border-color: rgba(52,211,153,0.25);
+}
+
+/* ── Typography ─────────────────────────────────────────────────── */
+.landing .section-title {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700; line-height: 1.1;
+  letter-spacing: -0.025em; margin-bottom: 16px;
+}
+.landing .section-title.dark  { color: var(--white); }
+.landing .section-title.light { color: var(--light-text); }
+
+.landing .section-sub {
+  font-size: 16px; line-height: 1.65; max-width: 520px;
+  margin-bottom: 56px; font-weight: 400;
+}
+.landing .section-sub.dark  { color: rgba(249,247,243,0.55); }
+.landing .section-sub.light { color: var(--light-muted); }
+
+/* ── Scroll-reveal ──────────────────────────────────────────────── */
+.landing .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.landing .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Hero ────────────────────────────────────────────────────────── */
+@keyframes lp-fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes lp-pulse {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+/* These are used inline via `animation:` style props in the JSX,
+   but naming them with lp- prefix avoids collision with globals.css */
+
+/* ── Nav responsive ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .lp-nav-links { display: none !important; }
+  .lp-about-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+}
+
+/* ── Reduced motion ─────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .landing *,
+  .landing *::before,
+  .landing *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .landing .reveal { opacity: 1; transform: none; }
+}

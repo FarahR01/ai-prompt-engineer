@@ -1,0 +1,451 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Design Tokens ─────────────────────────────────────────── */
+:root {
+  --forge-base:     #111210;
+  --forge-surface:  #191A18;
+  --forge-elevated: #1F201E;
+  --forge-hover:    #252624;
+  --forge-input:    #1A1B19;
+  --forge-border:   rgba(255, 255, 255, 0.07);
+
+  --accent:         #6EE7B7;
+  --accent-dim:     #2D5C4A;
+  --accent-text:    #34D399;
+  --accent-hover:   #3D7A62;
+  --accent-border:  rgba(110, 231, 183, 0.25);
+
+  --text-primary:   #E8E6E0;
+  --text-secondary: #8A8880;
+  --text-muted:     #555450;
+
+  --score-high:     #4ADE80;
+  --score-mid:      #FBBF24;
+  --score-low:      #F87171;
+
+  --lang-bg:        rgba(251, 191, 36, 0.10);
+  --lang-text:      #FBBF24;
+  --lang-border:    rgba(251, 191, 36, 0.20);
+
+  --intent-bg:      rgba(139, 92, 246, 0.12);
+  --intent-text:    #A78BFA;
+  --intent-border:  rgba(139, 92, 246, 0.20);
+}
+
+/* ── Base Reset ────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--forge-base);
+  color: var(--text-primary);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 4px;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-muted) transparent;
+}
+
+/* ── Custom Utilities ──────────────────────────────────────────── */
+@layer utilities {
+  .text-primary   { color: var(--text-primary); }
+  .text-secondary { color: var(--text-secondary); }
+  .text-muted     { color: var(--text-muted); }
+  .text-accent    { color: var(--accent-text); }
+  .text-text-primary { color: var(--text-primary); }
+  .text-text-secondary { color: var(--text-secondary); }
+  .text-text-muted { color: var(--text-muted); }
+
+  .text-2xs { font-size: 10px; line-height: 1.2; }
+
+  .bg-forge-base     { background-color: var(--forge-base); }
+  .bg-forge-surface  { background-color: var(--forge-surface); }
+  .bg-forge-elevated { background-color: var(--forge-elevated); }
+  .bg-forge-hover    { background-color: var(--forge-hover); }
+  .bg-accent-dim     { background-color: var(--accent-dim); }
+
+  .border-forge      { border-color: var(--forge-border); }
+  .border-accent     { border-color: var(--accent-border); }
+  .border-l-accent-text { border-left-color: var(--accent-text); }
+
+  .forge-card {
+    background-color: var(--forge-elevated);
+    border: 1px solid var(--forge-border);
+    border-radius: 12px;
+  }
+
+  .forge-input {
+    background-color: var(--forge-input);
+    border: 1px solid var(--forge-border);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .forge-input:focus {
+    border-color: var(--accent-border);
+  }
+
+  .forge-btn-accent {
+    background-color: var(--accent-dim);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-text);
+    transition: background-color 0.15s;
+  }
+
+  .forge-btn-accent:hover {
+    background-color: var(--accent-hover);
+  }
+
+  .forge-btn-ghost {
+    background: transparent;
+    border: 1px solid var(--forge-border);
+    color: var(--text-secondary);
+    transition: all 0.12s;
+  }
+
+  .forge-btn-ghost:hover {
+    background-color: var(--forge-elevated);
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .tag-lang {
+    background: var(--lang-bg);
+    color: var(--lang-text);
+    border: 1px solid var(--lang-border);
+  }
+
+  .tag-intent {
+    background: var(--intent-bg);
+    color: var(--intent-text);
+    border: 1px solid var(--intent-border);
+  }
+
+  /* Interactive text (links, clickable items) */
+  a, [role="button"][tabindex], button {
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  a {
+    color: var(--text-primary);
+    transition: color 0.15s, text-decoration 0.15s;
+  }
+
+  a:hover {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 2px;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--accent-border);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+/* ── Typography System ─────────────────────────────────────────── */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--text-primary);
+  }
+  p { font-size: 14px; line-height: 1.7; color: var(--text-secondary); }
+  button, input, textarea, select { font-family: 'DM Sans', system-ui, sans-serif; }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+/* ── Welcome Screen ────────────────────────────────────────────── */
+@layer components {
+  .welcome-icon-inner {
+    width: 56px; height: 56px; border-radius: 16px;
+    background-color: var(--accent-dim);
+    border: 1px solid var(--accent-border);
+    box-shadow: 0 0 0 8px rgba(45, 92, 74, 0.55), 0 8px 22px rgba(0, 0, 0, 0.28);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    animation: iconPulse 3s ease-in-out infinite;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .welcome-icon-inner:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 8px rgba(45, 92, 74, 0.65), 0 10px 24px rgba(0, 0, 0, 0.34);
+  }
+
+  .welcome-title {
+    font-size: 32px; font-weight: 600;
+    letter-spacing: -0.02em; line-height: 1.12;
+    color: var(--text-primary); text-align: center; margin-bottom: 12px;
+  }
+
+  .welcome-subtitle {
+    font-size: 16px; line-height: 1.7;
+    color: var(--text-secondary); text-align: center;
+    max-width: 420px; margin-bottom: 24px; font-weight: 400;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .welcome-card {
+    background-color: var(--forge-elevated);
+    border: 1px solid var(--forge-border);
+    border-radius: 12px; padding: 16px 16px;
+    text-align: left; cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    display: flex; flex-direction: column; gap: 6px;
+    min-height: 108px;
+  }
+  .welcome-card:hover {
+    border-color: var(--accent-border);
+    background-color: var(--forge-hover);
+    transform: scale(1.01);
+  }
+  .welcome-card:active { transform: scale(0.995); }
+  .welcome-card:focus-visible { outline: 2px solid var(--accent-border); outline-offset: 2px; }
+
+  .welcome-card-header { display: flex; align-items: center; gap: 7px; }
+  .welcome-card-icon   { font-size: 13px; opacity: 0.75; flex-shrink: 0; }
+  .welcome-card-category {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--accent-text); opacity: 0.85;
+  }
+  .welcome-card-text {
+    font-size: 12px; line-height: 1.55;
+    color: var(--text-secondary); transition: color 0.15s; margin: 0;
+  }
+  .welcome-card:hover .welcome-card-text { color: var(--text-primary); }
+
+  .welcome-lang-badge {
+    font-size: 9px; font-weight: 500; letter-spacing: 0.04em;
+    color: rgba(138, 136, 128, 0.72);
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 999px; padding: 1px 6px;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .welcome-lang-badge:hover {
+    color: rgba(232, 230, 224, 0.75);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .welcome-language-note {
+    opacity: 0.75;
+    margin-top: 2px;
+  }
+
+  .animate-welcome-0 { animation: welcomeIn 0.5s ease both; }
+  .animate-welcome-1 { animation: welcomeIn 0.5s ease 0.1s both; }
+  .animate-welcome-2 { animation: welcomeIn 0.5s ease 0.2s both; }
+  .animate-welcome-3 { animation: welcomeIn 0.5s ease 0.3s both; }
+  .animate-welcome-4 { animation: welcomeIn 0.5s ease 0.4s both; }
+}
+
+/* ── Sidebar Items ─────────────────────────────────────────────── */
+@layer components {
+  .sidebar-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: rgba(138, 136, 128, 0.78);
+    padding: 8px 12px;
+    margin-bottom: 4px;
+    margin-top: 6px;
+  }
+
+  .sidebar-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    margin: 0 2px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    border-radius: 8px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-left: 2px solid transparent;
+    outline: none;
+  }
+
+  .sidebar-item:hover {
+    background-color: rgba(37, 38, 36, 0.92);
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .sidebar-item:focus-visible {
+    outline: 2px solid var(--accent-border);
+    outline-offset: -2px;
+    border-radius: 6px;
+  }
+
+  .sidebar-item-active {
+    background-color: rgba(31, 32, 30, 0.96);
+    color: #f1eee6;
+    border-color: rgba(255, 255, 255, 0.12);
+    border-left-color: var(--accent);
+  }
+  .hover\:bg-accent-hover:hover {
+    background-color: var(--accent-hover);
+  }
+}
+
+/* ── Input Area ────────────────────────────────────────────────── */
+@layer components {
+  .input-pill {
+    border: 1px solid transparent;
+  }
+  .input-pill:hover {
+    border-color: var(--forge-border);
+  }
+  .input-pill:focus-visible {
+    outline: 1px solid var(--accent-border);
+    outline-offset: 1px;
+  }
+
+  kbd {
+    font-family: var(--font-mono, monospace);
+    font-size: 10px;
+    background-color: var(--forge-elevated);
+    border: 1px solid var(--forge-border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    color: var(--text-muted);
+  }
+}
+
+/* ── Animations ────────────────────────────────────────────────── */
+@keyframes iconPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes welcomeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes msgIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pillIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .animate-msg-in {
+    animation: msgIn 0.4s ease-out both;
+  }
+  .animate-pill-in {
+    animation: pillIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .animate-slide-up {
+    animation: slideUp 0.35s ease-out both;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out both;
+  }
+  .animate-pulse-dot {
+    animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes buttonPress {
+  0% { scale: 1; }
+  50% { scale: 0.88; }
+  100% { scale: 1; }
+}
+
+/* ── Reduced motion accessibility ─────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
